@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resep Makanan Dunia — by Gilang</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        ivory: '#FAF7F2',
+                        charcoal: '#1C1917',
+                        terracotta: '#C2410C',
+                        olive: '#3F6212',
+                        stoneBorder: '#E7E5E4'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF7F2;
+            color: #1C1917;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, .font-editorial {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+        /* Custom scrollbar untuk tampilan majalah editorial */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF7F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D6D3D1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #A8A29E;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .recipe-card {
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .recipe-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 14px 28px -8px rgba(28, 25, 23, 0.08);
+            border-color: #D6D3D1;
+        }
+        .ingredient-checked {
+            text-decoration: line-through;
+            color: #A8A29E;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#C2410C]/15 selection:text-[#C2410C]">
+
+    <!-- HEADER NAVIGASI MINIMALIS -->
+    <header class="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#E7E5E4]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+            <!-- Brand Identity -->
+            <a href="#" id="brand-reset" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-full bg-[#C2410C] text-white flex items-center justify-center shadow-sm group-hover:bg-[#9A3412] transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="font-editorial font-bold text-lg sm:text-xl tracking-tight text-[#1C1917] leading-none">
+                        Resep Makanan Dunia
+                    </div>
+                    <div class="text-xs font-medium text-[#C2410C] tracking-wide mt-0.5">
+                        by Gilang • Arsip Kuliner
+                    </div>
+                </div>
+            </a>
+
+            <!-- Tombol Aksi Header -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" id="btn-filter-fav" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-semibold border border-[#E7E5E4] bg-white text-[#1C1917] hover:border-[#C2410C] transition-all">
+                    <svg id="header-fav-icon" class="w-4 h-4 text-[#C2410C]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                    <span>Favorit Saya</span>
+                    <span id="fav-count-badge" class="bg-[#FAF7F2] text-[#1C1917] border border-[#E7E5E4] text-[11px] px-1.5 py-0.2 rounded-full font-bold">0</span>
+                </button>
+
+                <button type="button" id="btn-open-add" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#C2410C] text-white hover:bg-[#9A3412] shadow-sm transition-all">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+                    </svg>
+                    <span>Tambah Resep</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO EDITORIAL & PENCARIAN -->
+    <section class="border-b border-[#E7E5E4] bg-gradient-to-b from-white/70 to-[#FAF7F2]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3F6212]/10 text-[#3F6212] text-xs font-semibold tracking-wider uppercase mb-4">
+                <span>Edisi Kurasi Global</span>
+                <span>•</span>
+                <span>Takaran Teruji Dapur</span>
+            </div>
+            <h1 class="font-editorial text-3xl sm:text-5xl font-bold text-[#1C1917] tracking-tight max-w-3xl mx-auto leading-tight">
+                Resep Makanan Dunia <span class="italic font-semibold text-[#C2410C]">— by Gilang</span>
+            </h1>
+            <p class="mt-3 sm:mt-4 text-sm sm:text-base text-stone-600 max-w-2xl mx-auto leading-relaxed">
+                Katalog hidangan autentik lintas benua dengan takaran presisi, kalkulator porsi otomatis, dan panduan timer memasak langkah demi langkah.
+            </p>
+
+            <!-- Kolom Pencarian Real-Time -->
+            <div class="mt-7 max-w-xl mx-auto relative">
+                <div class="relative flex items-center">
+                    <svg class="w-5 h-5 text-stone-400 absolute left-4 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                    <input type="text" id="search-input" placeholder="Cari nama hidangan, negara asal, atau bahan (misal: daging, ramen, keju)..." 
+                        class="w-full pl-12 pr-10 py-3.5 rounded-2xl bg-white border border-[#E7E5E4] text-sm text-[#1C1917] placeholder-stone-400 shadow-sm focus:outline-none focus:border-[#C2410C] focus:ring-2 focus:ring-[#C2410C]/15 transition-all">
+                    <button type="button" id="btn-clear-search" class="hidden absolute right-3.5 text-stone-400 hover:text-[#1C1917] p-1" title="Hapus pencarian">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Kawasan Dunia (Pill Buttons) -->
+            <div id="region-filters" class="mt-6 flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Diisi dinamis via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMER BANNER AKTIF (MUNCUL SAAT ADA TIMER BERJALAN DI LATAR) -->
+    <div id="floating-timer-bar" class="hidden sticky top-16 sm:top-20 z-20 bg-[#3F6212] text-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-300 animate-ping"></span>
+                <span>Timer Aktif: <strong id="floating-timer-label">Memasak</strong></span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span id="floating-timer-clock" class="font-mono font-bold text-base sm:text-lg tracking-wider">00:00</span>
+                <button type="button" id="btn-stop-global-timer" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg font-semibold transition-colors">
+                    Hentikan
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- KATALOG UTAMA RESEP -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        <!-- Info Jumlah Hasil -->
+        <div class="flex items-center justify-between mb-6">
+            <div>
+                <h2 id="catalog-heading" class="font-editorial text-2xl font-bold text-[#1C1917]">Semua Koleksi Resep</h2>
+                <p id="catalog-subheading" class="text-xs sm:text-sm text-stone-500 mt-0.5">Menampilkan 8 hidangan autentik pilihan</p>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 text-xs text-stone-500">
+                <span class="inline-block w-2.5 h-2.5 rounded-full bg-[#3F6212]"></span>
+                <span>Klik kartu untuk kalkulator porsi & timer</span>
+            </div>
+        </div>
+
+        <!-- Grid Kartu Resep -->
+        <div id="recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Kartu di-render via JavaScript -->
+        </div>
+
+        <!-- Empty State saat pencarian/filter kosong -->
+        <div id="empty-state" class="hidden py-16 text-center bg-white rounded-3xl border border-[#E7E5E4] p-8 max-w-lg mx-auto">
+            <div class="w-14 h-14 rounded-full bg-[#FAF7F2] border border-[#E7E5E4] flex items-center justify-center mx-auto mb-4 text-2xl">
+                🍽️
+            </div>
+            <h3 class="font-editorial text-xl font-bold text-[#1C1917]">Resep Tidak Ditemukan</h3>
+            <p class="text-sm text-stone-500 mt-1.5">Coba kata kunci bahan lain, ubah filter kawasan, atau tambahkan resep kreasi baru Anda.</p>
+            <button type="button" id="btn-reset-filters" class="mt-5 px-5 py-2.5 rounded-full bg-[#C2410C] text-white text-xs font-semibold hover:bg-[#9A3412] transition-colors">
+                Tampilkan Semua Resep
+            </button>
+        </div>
+    </main>
+
+    <!-- FOOTER EDITORIAL -->
+    <footer class="border-t border-[#E7E5E4] bg-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div>
+                <div class="font-editorial font-bold text-base text-[#1C1917]">Dikurasi & Dirancang oleh Gilang • Kuliner Dunia</div>
+                <p class="text-xs text-stone-500 mt-1">Arsip resep autentik lintas benua untuk dapur rumahan maupun profesional.</p>
+            </div>
+            <div class="text-xs font-medium text-stone-500">
+                © 2026 Resep Makanan Dunia by Gilang
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 1: DETAIL RESEP INTERAKTIF (SKALA PORSI, CHECKLIST & TIMER)     -->
+    <!-- ===================================================================== -->
+    <div id="recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#1C1917]/60 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#FAF7F2] border border-[#E7E5E4] rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl my-auto">
+            
+            <!-- Modal Top Bar -->
+            <div class="bg-white px-5 sm:px-8 py-4 border-b border-[#E7E5E4] flex items-center justify-between gap-4 shrink-0">
+                <div class="flex items-center gap-2 text-xs font-semibold text-[#C2410C] uppercase tracking-wider">
+                    <span id="modal-flag">🇮🇩</span>
+                    <span id="modal-country">Indonesia</span>
+                    <span>•</span>
+                    <span id="modal-region" class="text-[#3F6212]">Asia Tenggara</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" id="modal-fav-btn" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border border-[#E7E5E4] bg-[#FAF7F2] hover:border-[#C2410C] transition-colors">
+                        <span id="modal-fav-icon">🤍</span>
+                        <span id="modal-fav-text">Simpan Favorit</span>
+                    </button>
+                    <button type="button" id="btn-close-detail" class="w-9 h-9 rounded-full bg-[#FAF7F2] border border-[#E7E5E4] hover:bg-stone-200 flex items-center justify-center text-[#1C1917] font-bold transition-colors" aria-label="Tutup">
+                        ✕
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Scrollable Content -->
+            <div class="overflow-y-auto p-5 sm:p-8 space-y-8">
+                <!-- Header Hidangan & Ilustrasi SVG -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center bg-white p-5 sm:p-6 rounded-2xl border border-[#E7E5E4]">
+                    <div id="modal-svg-container" class="md:col-span-5 aspect-[4/3] rounded-xl overflow-hidden bg-[#FAF7F2] border border-[#E7E5E4] flex items-center justify-center">
+                        <!-- Ilustrasi SVG Makanan -->
+                    </div>
+                    <div class="md:col-span-7 space-y-3">
+                        <h2 id="modal-title" class="font-editorial text-2xl sm:text-3xl font-bold text-[#1C1917] leading-tight">
+                            Nama Hidangan
+                        </h2>
+                        <p id="modal-desc" class="text-sm text-stone-600 leading-relaxed">
+                            Deskripsi lengkap hidangan.
+                        </p>
+                        <div class="pt-2 flex flex-wrap gap-2.5 text-xs font-semibold">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E7E5E4] text-[#1C1917]">
+                                ⏱️ <span id="modal-time">45 Menit</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FAF7F2] border border-[#E7E5E4] text-[#1C1917]">
+                                📊 <span id="modal-difficulty">Menengah</span>
+                            </span>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#3F6212]/10 text-[#3F6212]">
+                                👨‍🍳 Kurasi by Gilang
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grid Bahan (Kiri) & Langkah Memasak (Kanan) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8">
+                    
+                    <!-- Kolom Bahan + Pengatur Skala Porsi -->
+                    <div class="lg:col-span-5 bg-white p-5 sm:p-6 rounded-2xl border border-[#E7E5E4] h-fit">
+                        <div class="flex items-center justify-between gap-2 pb-4 border-b border-[#E7E5E4]">
+                            <h3 class="font-editorial text-xl font-bold text-[#1C1917]">Bahan-Bahan</h3>
+                            <!-- Pengatur Skala Porsi -->
+                            <div class="inline-flex rounded-xl bg-[#FAF7F2] p-1 border border-[#E7E5E4]" role="group" aria-label="Skala Porsi">
+                                <button type="button" data-portion="1" class="portion-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all">1 Porsi</button>
+                                <button type="button" data-portion="2" class="portion-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all">2 Porsi</button>
+                                <button type="button" data-portion="4" class="portion-btn px-2.5 py-1 rounded-lg text-xs font-bold transition-all">4 Porsi</button>
+                            </div>
+                        </div>
+
+                        <p class="text-[11px] text-stone-500 mt-3 mb-3">
+                            Centang bahan yang sudah Anda siapkan. Takaran otomatis disesuaikan untuk <strong id="portion-label-text" class="text-[#C2410C]">2 Porsi</strong>.
+                        </p>
+
+                        <ul id="modal-ingredients-list" class="space-y-2.5">
+                            <!-- Item bahan dengan checkbox & kalkulasi porsi -->
+                        </ul>
+                    </div>
+
+                    <!-- Kolom Langkah Memasak + Timer Interaktif -->
+                    <div class="lg:col-span-7 bg-white p-5 sm:p-6 rounded-2xl border border-[#E7E5E4]">
+                        <div class="pb-4 border-b border-[#E7E5E4] flex items-center justify-between">
+                            <h3 class="font-editorial text-xl font-bold text-[#1C1917]">Langkah Memasak</h3>
+                            <span class="text-xs font-medium text-stone-500">Panduan Presisi</span>
+                        </div>
+
+                        <ol id="modal-steps-list" class="mt-4 space-y-5">
+                            <!-- Langkah bernomor + tombol timer masak -->
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- MODAL 2: TAMBAH RESEP BARU MILIK GILANG (TERSIMPAN DI LOCALSTORAGE)   -->
+    <!-- ===================================================================== -->
+    <div id="add-recipe-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-[#1C1917]/60 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#FAF7F2] border border-[#E7E5E4] rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-hidden flex flex-col shadow-2xl my-auto">
+            <div class="bg-white px-6 py-4 border-b border-[#E7E5E4] flex items-center justify-between shrink-0">
+                <div>
+                    <h2 class="font-editorial text-xl sm:text-2xl font-bold text-[#1C1917]">Tambah Resep Baru</h2>
+                    <p class="text-xs text-stone-500">Simpan kreasi kuliner baru ke katalog Gilang (tersimpan otomatis di browser)</p>
+                </div>
+                <button type="button" id="btn-close-add" class="w-9 h-9 rounded-full bg-[#FAF7F2] border border-[#E7E5E4] hover:bg-stone-200 flex items-center justify-center text-[#1C1917] font-bold">✕</button>
+            </div>
+
+            <form id="add-recipe-form" class="overflow-y-auto p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Nama Hidangan *</label>
+                        <input type="text" id="new-title" required placeholder="Contoh: Nasi Goreng Kampung Spesial" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Negara Asal *</label>
+                        <input type="text" id="new-country" required placeholder="Contoh: Indonesia" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Kawasan Dunia *</label>
+                        <select id="new-region" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                            <option value="Asia Tenggara">Asia Tenggara</option>
+                            <option value="Asia Timur">Asia Timur</option>
+                            <option value="Eropa">Eropa</option>
+                            <option value="Timur Tengah">Timur Tengah</option>
+                            <option value="Amerika">Amerika</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Waktu Memasak *</label>
+                        <input type="text" id="new-time" required placeholder="Contoh: 35 Menit" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Tingkat Kesulitan *</label>
+                        <select id="new-difficulty" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                            <option value="Mudah">Mudah</option>
+                            <option value="Menengah">Menengah</option>
+                            <option value="Mahir">Mahir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Emoji Bendera Negara</label>
+                        <input type="text" id="new-flag" value="🇮🇩" maxlength="4" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-[#1C1917] mb-1">Gaya Penyajian Ilustrasi</label>
+                        <select id="new-style" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]">
+                            <option value="bowl">Mangkuk Hangat & Kaldu</option>
+                            <option value="plate">Piring Saji Utama</option>
+                            <option value="dessert">Hidangan Penutup / Pastry</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1C1917] mb-1">Deskripsi Singkat Hidangan *</label>
+                    <textarea id="new-desc" rows="2" required placeholder="Ceritakan cita rasa khas dan keistimewaan hidangan ini..." class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1C1917] mb-1">Daftar Bahan (Untuk 2 Porsi — 1 baris per bahan) *</label>
+                    <p class="text-[11px] text-stone-500 mb-1.5">Format: <code>Takaran | Satuan | Nama Bahan</code> (contoh: <code>300 | gram | Nasi putih dingin</code>)</p>
+                    <textarea id="new-ingredients" rows="4" required placeholder="300 | gram | Nasi putih dingin&#10;2 | butir | Telur ayam&#10;3 | siung | Bawang putih cincang&#10;2 | sdm | Kecap manis" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-xs font-mono focus:outline-none focus:border-[#C2410C]"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-[#1C1917] mb-1">Langkah Memasak (1 baris per langkah) *</label>
+                    <p class="text-[11px] text-stone-500 mb-1.5">Opsional: tambahkan <code>[timer:menit]</code> di akhir baris untuk memunculkan tombol timer (contoh: <code>Tumis bumbu hingga harum [timer:5]</code>)</p>
+                    <textarea id="new-steps" rows="4" required placeholder="Panaskan minyak di wajan lalu tumis bawang putih hingga harum. [timer:3]&#10;Masukkan telur, orak-arik hingga matang merata.&#10;Masukkan nasi putih dan kecap manis, aduk dengan api besar hingga berasap. [timer:5]" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-[#E7E5E4] text-sm focus:outline-none focus:border-[#C2410C]"></textarea>
+                </div>
+
+                <div class="pt-3 flex items-center justify-end gap-3 border-t border-[#E7E5E4]">
+                    <button type="button" id="btn-cancel-add" class="px-4 py-2.5 rounded-full text-xs font-semibold border border-[#E7E5E4] bg-white text-[#1C1917] hover:bg-stone-100">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-6 py-2.5 rounded-full text-xs font-semibold bg-[#C2410C] text-white hover:bg-[#9A3412] shadow-sm">
+                        Simpan ke Katalog Gilang
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFIKASI HALUS -->
+    <div id="editorial-toast" class="fixed bottom-5 right-5 z-50 transform translate-y-16 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-[#1C1917] text-[#FAF7F2] px-4 py-3 rounded-2xl shadow-xl border border-stone-700 text-xs sm:text-sm font-medium flex items-center gap-2.5">
+            <span class="text-[#C2410C] text-base">●</span>
+            <span id="editorial-toast-text">Notifikasi</span>
+        </div>
+    </div>
+
+<script>
+/**
+ * ============================================================================
+ * RESEP MAKANAN DUNIA — BY GILANG
+ * Arsitektur Katalog Kuliner Editorial, Kalkulator Porsi & Timer Web Audio
+ * ============================================================================
+ */
+
+// --- 1. WEB AUDIO API UNTUK BEL TIMER MASAK ---
+class CulinaryBell {
+    constructor() {
+        this.ctx = null;
+    }
+
+    unlock() {
+        try {
+            if (!this.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) this.ctx = new AudioCtx();
+            }
+            if (this.ctx && this.ctx.state === 'suspended') {
+                this.ctx.resume();
+            }
+        } catch (e) {}
+    }
+
+    ringCompletion() {
+        this.unlock();
+        if (!this.ctx) return;
+        const notes = [880, 1108.73, 1318.51, 1760]; // A5, C#6, E6, A6 (Chime hangat)
+        notes.forEach((freq, idx) => {
+            try {
+                const now = this.ctx.currentTime + idx * 0.16;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                gain.gain.setValueAtTime(0.001, now);
+                gain.gain.linearRampToValueAtTime(0.18, now + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.1);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                osc.start(now);
+                osc.stop(now + 1.15);
+            } catch (e) {}
+        });
+    }
+}
+
+const kitchenBell = new CulinaryBell();
+
+// --- 2. KOLEKSI ILUSTRASI SVG MAKANAN KUSTOM (BEBAS BROKEN LINK) ---
+function getDishIllustrationSVG(svgKey) {
+    const illustrations = {
+        rendang: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F5EFE6"/>
+                <circle cx="160" cy="115" r="78" fill="#E7E5E4"/>
+                <circle cx="160" cy="112" r="72" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+                <circle cx="160" cy="112" r="56" fill="#FAF7F2" stroke="#E7E5E4" stroke-width="1.5"/>
+                <!-- Daun pisang alas -->
+                <path d="M108 118 Q160 80 212 118 Q175 152 108 118 Z" fill="#4D7C0F"/>
+                <path d="M115 118 L205 118" stroke="#3F6212" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <!-- Potongan Rendang Daging Sapi Karamel -->
+                <rect x="122" y="92" width="34" height="24" rx="8" fill="#5C2612"/>
+                <rect x="162" y="88" width="36" height="26" rx="9" fill="#4A1D0D"/>
+                <rect x="138" y="114" width="38" height="25" rx="8" fill="#6B2D16"/>
+                <rect x="118" y="112" width="26" height="20" rx="7" fill="#4A1D0D"/>
+                <!-- Dedak kelapa & cabai merah -->
+                <circle cx="145" cy="102" r="2.5" fill="#C2410C"/>
+                <circle cx="176" cy="99" r="3" fill="#B45309"/>
+                <circle cx="156" cy="124" r="2.5" fill="#C2410C"/>
+                <path d="M174 116 Q184 110 190 120" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+                <!-- Bawang goreng & daun jeruk -->
+                <ellipse cx="152" cy="90" rx="7" ry="3.5" fill="#65A30D" transform="rotate(-18 152 90)"/>
+            </svg>`,
+        ramen: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F4EFE6"/>
+                <!-- Sumpit kayu di sisi kanan -->
+                <line x1="215" y1="35" x2="275" y2="175" stroke="#92400E" stroke-width="4.5" stroke-linecap="round"/>
+                <line x1="226" y1="32" x2="286" y2="172" stroke="#B45309" stroke-width="4.5" stroke-linecap="round"/>
+                <!-- Mangkuk Keramik Jepang -->
+                <circle cx="152" cy="114" r="74" fill="#1C1917"/>
+                <circle cx="152" cy="114" r="66" fill="#B45309"/>
+                <circle cx="152" cy="114" r="62" fill="#D97706" opacity="0.85"/>
+                <!-- Mie Ramen -->
+                <path d="M105 115 Q130 95 152 115 T195 115" stroke="#FDE68A" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M108 126 Q135 108 156 126 T192 126" stroke="#FCD34D" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <path d="M115 136 Q140 120 165 136" stroke="#FDE68A" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+                <!-- Nori Rumput Laut -->
+                <rect x="102" y="72" width="26" height="32" rx="3" fill="#1E293B" transform="rotate(-15 102 72)"/>
+                <!-- Chashu Daging -->
+                <circle cx="176" cy="96" r="18" fill="#9A3412"/>
+                <circle cx="176" cy="96" r="12" fill="#FED7AA" opacity="0.55"/>
+                <!-- Ajitsuke Tamago (Telur Setengah Matang) -->
+                <ellipse cx="136" cy="92" rx="15" ry="12" fill="#FFFFFF"/>
+                <circle cx="136" cy="92" r="7.5" fill="#EA580C"/>
+                <!-- Daun Bawang & Narutomaki -->
+                <circle cx="158" cy="118" r="9" fill="#FFFFFF"/>
+                <path d="M155 118 Q158 114 161 118 Q158 122 156 119" stroke="#F43F5E" stroke-width="2" fill="none"/>
+                <circle cx="148" cy="106" r="3" fill="#3F6212"/>
+                <circle cx="164" cy="105" r="3" fill="#4D7C0F"/>
+            </svg>`,
+        carbonara: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F6F2EA"/>
+                <circle cx="160" cy="112" r="78" fill="#E7E5E4"/>
+                <circle cx="160" cy="110" r="73" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+                <!-- Gulungan Spaghetti Creamy -->
+                <ellipse cx="160" cy="114" rx="46" ry="34" fill="#FDE68A"/>
+                <path d="M122 110 C135 86, 185 86, 198 110 C205 126, 180 142, 160 140 C135 142, 115 126, 122 110 Z" fill="none" stroke="#F59E0B" stroke-width="4.5"/>
+                <path d="M130 112 C142 94, 178 94, 190 112 C194 124, 174 134, 160 133 C142 134, 126 124, 130 112 Z" fill="none" stroke="#FBBF24" stroke-width="4"/>
+                <!-- Potongan Guanciale Renyah -->
+                <rect x="136" y="98" width="12" height="8" rx="2" fill="#9A3412" transform="rotate(14 136 98)"/>
+                <rect x="172" y="102" width="13" height="8" rx="2" fill="#7C2D12" transform="rotate(-12 172 102)"/>
+                <rect x="154" y="122" width="12" height="8" rx="2" fill="#9A3412"/>
+                <!-- Taburan Lada Hitam & Keju Pecorino -->
+                <circle cx="148" cy="112" r="1.8" fill="#1C1917"/>
+                <circle cx="166" cy="114" r="1.8" fill="#1C1917"/>
+                <circle cx="158" cy="103" r="1.8" fill="#1C1917"/>
+                <circle cx="162" cy="118" r="1.5" fill="#1C1917"/>
+                <path d="M156 92 L162 88 L165 94 Z" fill="#3F6212"/>
+            </svg>`,
+        tacos: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F5EFE6"/>
+                <ellipse cx="160" cy="156" rx="88" ry="18" fill="#E7E5E4"/>
+                <!-- Taco 1 (Belakang) -->
+                <path d="M96 138 A48 48 0 0 1 192 138 Z" fill="#F59E0B" stroke="#D97706" stroke-width="2"/>
+                <!-- Taco 2 (Depan) -->
+                <path d="M128 148 A52 52 0 0 1 232 148 Z" fill="#FBBF24" stroke="#D97706" stroke-width="2.5"/>
+                <!-- Isian Daging Al Pastor, Nanas & Ketumbar -->
+                <circle cx="154" cy="116" r="9" fill="#C2410C"/>
+                <circle cx="172" cy="112" r="10" fill="#9A3412"/>
+                <circle cx="190" cy="116" r="9" fill="#C2410C"/>
+                <!-- Potongan Nanas Panggang -->
+                <polygon points="162,104 170,98 174,107" fill="#FEF08A"/>
+                <polygon points="184,105 192,100 194,109" fill="#FEF08A"/>
+                <!-- Daun Ketumbar & Bawang Merah -->
+                <circle cx="148" cy="124" r="5" fill="#3F6212"/>
+                <circle cx="180" cy="123" r="5" fill="#4D7C0F"/>
+                <circle cx="202" cy="125" r="4.5" fill="#3F6212"/>
+                <!-- Irisan Jeruk Nipis -->
+                <path d="M84 146 A18 18 0 0 0 116 146 Z" fill="#65A30D"/>
+            </svg>`,
+        shawarma: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F6F1E9"/>
+                <ellipse cx="160" cy="125" rx="86" ry="52" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+                <!-- Gulungan Shawarma Panggang 1 -->
+                <g transform="rotate(-24 145 112)">
+                    <rect x="96" y="96" width="96" height="32" rx="14" fill="#E7D5B8" stroke="#C8AE86" stroke-width="2"/>
+                    <path d="M115 98 L122 126 M138 98 L145 126 M162 98 L169 126" stroke="#92400E" stroke-width="3" stroke-linecap="round" opacity="0.65"/>
+                </g>
+                <!-- Gulungan Shawarma Potong 2 -->
+                <g transform="rotate(-24 176 132)">
+                    <rect x="130" y="118" width="88" height="30" rx="13" fill="#DFC8A2" stroke="#C8AE86" stroke-width="2"/>
+                    <ellipse cx="134" cy="133" rx="6" ry="12" fill="#9A3412"/>
+                    <circle cx="134" cy="129" r="3" fill="#4D7C0F"/>
+                </g>
+                <!-- Mangkuk Kecil Saus Garlic Toum -->
+                <circle cx="206" cy="96" r="18" fill="#FAF7F2" stroke="#D6D3D1" stroke-width="2"/>
+                <circle cx="206" cy="96" r="13" fill="#FFFFFF"/>
+                <circle cx="206" cy="96" r="2.5" fill="#3F6212"/>
+            </svg>`,
+        padthai: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F5EFE6"/>
+                <circle cx="160" cy="112" r="76" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+                <!-- Mie Kwetiau Pad Thai -->
+                <path d="M112 114 Q142 90 168 114 T206 112" stroke="#D97706" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <path d="M116 126 Q146 104 174 126 T202 124" stroke="#EA580C" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+                <path d="M124 102 Q154 84 184 104" stroke="#F59E0B" stroke-width="5" fill="none" stroke-linecap="round"/>
+                <!-- Udang Merah Muda Melengkung -->
+                <path d="M138 96 C148 82, 166 86, 164 100 C162 108, 152 108, 150 102" stroke="#F97316" stroke-width="9" stroke-linecap="round" fill="none"/>
+                <path d="M172 118 C184 106, 198 112, 194 125 C191 132, 182 131, 180 125" stroke="#FB923C" stroke-width="8.5" stroke-linecap="round" fill="none"/>
+                <!-- Kucai Hijau & Kacang Tanah -->
+                <line x1="126" y1="130" x2="148" y2="112" stroke="#3F6212" stroke-width="3" stroke-linecap="round"/>
+                <line x1="158" y1="134" x2="178" y2="116" stroke="#4D7C0F" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="132" cy="108" r="2.5" fill="#92400E"/>
+                <circle cx="138" cy="112" r="2" fill="#78350F"/>
+                <!-- Irisan Jeruk Nipis di Tepi -->
+                <path d="M192 84 A16 16 0 0 1 212 104 Z" fill="#65A30D"/>
+            </svg>`,
+        bibimbap: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F4EFE6"/>
+                <!-- Mangkuk Batu Dolsot Hitam -->
+                <circle cx="160" cy="112" r="76" fill="#1C1917"/>
+                <circle cx="160" cy="112" r="66" fill="#292524"/>
+                <circle cx="160" cy="112" r="60" fill="#FAF7F2"/>
+                <!-- Sayuran Warna-Warni Mengelilingi -->
+                <path d="M160 56 A54 54 0 0 1 208 86 L160 112 Z" fill="#3F6212"/>
+                <path d="M208 86 A54 54 0 0 1 206 142 L160 112 Z" fill="#EA580C"/>
+                <path d="M206 142 A54 54 0 0 1 154 166 L160 112 Z" fill="#78350F"/>
+                <path d="M154 166 A54 54 0 0 1 112 138 L160 112 Z" fill="#FDE68A"/>
+                <path d="M112 138 A54 54 0 0 1 114 82 L160 112 Z" fill="#57534E"/>
+                <!-- Telur Mata Sapi di Tengah & Saus Gochujang -->
+                <circle cx="160" cy="112" r="24" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="1.5"/>
+                <circle cx="160" cy="112" r="11" fill="#F59E0B"/>
+                <circle cx="182" cy="104" r="7" fill="#DC2626"/>
+            </svg>`,
+        cremebrulee: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F7F3EB"/>
+                <!-- Piring Saji -->
+                <ellipse cx="160" cy="144" rx="84" ry="26" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+                <!-- Ramekin Keramik Putih -->
+                <path d="M108 106 L114 140 Q160 152 206 140 L212 106 Z" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+                <!-- Lapisan Gula Karamel Bakar Emas -->
+                <ellipse cx="160" cy="106" rx="52" ry="16" fill="#D97706" stroke="#B45309" stroke-width="2"/>
+                <ellipse cx="160" cy="105" rx="44" ry="12" fill="#F59E0B" opacity="0.65"/>
+                <!-- Kilau Karamel & Buah Berry -->
+                <path d="M135 103 Q155 98 175 103" stroke="#FEF3C7" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <circle cx="164" cy="96" r="7" fill="#BE123C"/>
+                <circle cx="174" cy="99" r="5.5" fill="#9F1239"/>
+                <path d="M156 92 Q148 84 144 92 Q150 96 156 92 Z" fill="#3F6212"/>
+            </svg>`,
+        bowl: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F5EFE6"/>
+                <circle cx="160" cy="112" r="72" fill="#1C1917"/>
+                <circle cx="160" cy="112" r="62" fill="#D97706"/>
+                <circle cx="145" cy="102" r="14" fill="#FFFFFF"/>
+                <circle cx="145" cy="102" r="7" fill="#EA580C"/>
+                <circle cx="176" cy="116" r="16" fill="#9A3412"/>
+                <circle cx="155" cy="130" r="8" fill="#3F6212"/>
+            </svg>`,
+        plate: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F5EFE6"/>
+                <circle cx="160" cy="112" r="76" fill="#FFFFFF" stroke="#D6D3D1" stroke-width="2"/>
+                <circle cx="160" cy="112" r="58" fill="#FAF7F2" stroke="#E7E5E4" stroke-width="1.5"/>
+                <ellipse cx="152" cy="114" rx="34" ry="22" fill="#9A3412"/>
+                <circle cx="182" cy="102" r="12" fill="#4D7C0F"/>
+                <circle cx="175" cy="126" r="10" fill="#F59E0B"/>
+            </svg>`,
+        dessert: `
+            <svg viewBox="0 0 320 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <rect width="320" height="220" fill="#F7F3EB"/>
+                <ellipse cx="160" cy="144" rx="82" ry="22" fill="#FFFFFF" stroke="#E7E5E4" stroke-width="2"/>
+                <polygon points="116,136 204,136 196,94 124,94" fill="#FDE68A" stroke="#D97706" stroke-width="2"/>
+                <rect x="122" y="90" width="76" height="8" rx="4" fill="#C2410C"/>
+                <circle cx="160" cy="83" r="8" fill="#BE123C"/>
+            </svg>`
+    };
+    return illustrations[svgKey] || illustrations.plate;
+}
+
+// --- 3. DATA 8 RESEP AUTENTIK DUNIA (TAKARAN DASAR: 2 PORSI) ---
+const DEFAULT_RECIPES = [
+    {
+        id: 'rendang-daging-sapi',
+        title: 'Rendang Daging Sapi',
+        country: 'Indonesia',
+        flag: '🇮🇩',
+        region: 'Asia Tenggara',
+        time: '120 Menit',
+        difficulty: 'Mahir',
+        svgKey: 'rendang',
+        basePortions: 2,
+        description: 'Mahakarya kuliner Minangkabau berupa potongan daging sapi sengkel yang dimasak perlahan dalam santan kental dan rempah Nusantara hingga kering berminyak dan meresap sempurna.',
+        ingredients: [
+            { amount: 500, unit: 'gram', name: 'Daging sapi sengkel, potong dadu 4 cm' },
+            { amount: 600, unit: 'ml', name: 'Santan kental dari kelapa tua segar' },
+            { amount: 6, unit: 'siung', name: 'Bawang merah, haluskan' },
+            { amount: 4, unit: 'siung', name: 'Bawang putih, haluskan' },
+            { amount: 50, unit: 'gram', name: 'Cabai merah keriting giling' },
+            { amount: 2, unit: 'cm', name: 'Lengkuas memarkan & 1 batang serai' },
+            { amount: 2, unit: 'lembar', name: 'Daun kunyit & 4 lembar daun jeruk' },
+            { amount: 1, unit: 'sdt', name: 'Garam laut & 1/2 sdt gula merah sisir' }
+        ],
+        steps: [
+            { text: 'Haluskan bawang merah, bawang putih, cabai merah, jahe, dan kunyit hingga menjadi pasta bumbu halus.' },
+            { text: 'Tuang santan kental ke dalam wajan tebal bersama bumbu halus, serai, lengkuas, daun kunyit, dan daun jeruk. Masak sambil terus diaduk agar santan tidak pecah.', timerMinutes: 15 },
+            { text: 'Masukkan potongan daging sapi sengkel setelah santan mendidih dan mulai mengeluarkan minyak.' },
+            { text: 'Kecilkan api ke level sedang-kecil. Masak perlahan sambil sesekali diaduk hingga kuah menyusut menjadi kalio kecokelatan.', timerMinutes: 45 },
+            { text: 'Terus masak dengan api sangat kecil sambil diaduk perlahan hingga bumbu mengering, berminyak, dan berwarna cokelat gelap.', timerMinutes: 30 }
+        ]
+    },
+    {
+        id: 'shoyu-ramen-autentik',
+        title: 'Shoyu Ramen Autentik',
+        country: 'Jepang',
+        flag: '🇯🇵',
+        region: 'Asia Timur',
+        time: '45 Menit',
+        difficulty: 'Menengah',
+        svgKey: 'ramen',
+        basePortions: 2,
+        description: 'Semangkuk ramen klasik Tokyo dengan kaldu ayam bening gurih beraroma kecap asin Jepang (Shoyu), mie keriting kenyal, daging chashu panggang, dan telur ajitsuke setengah matang.',
+        ingredients: [
+            { amount: 2, unit: 'gulung', name: 'Mie ramen segar keriting' },
+            { amount: 700, unit: 'ml', name: 'Kaldu ayam bening pekat' },
+            { amount: 4, unit: 'sdm', name: 'Shoyu (kecap asin Jepang) premium' },
+            { amount: 1, unit: 'sdm', name: 'Minyak wijen sangrai & 1 sdt mirin halal' },
+            { amount: 150, unit: 'gram', name: 'Daging ayam chashu iris tipis' },
+            { amount: 2, unit: 'butir', name: 'Telur ayam untuk ajitsuke tamago' },
+            { amount: 2, unit: 'lembar', name: 'Nori rumput laut & irisan daun bawang' }
+        ],
+        steps: [
+            { text: 'Rebus telur dalam air mendidih tepat untuk mendapatkan kuning telur lumer, lalu rendam segera di air es dan kupas.', timerMinutes: 6 },
+            { text: 'Panaskan kaldu ayam bersama shoyu, minyak wijen, dan parutan jahe di panci hingga mendidih harum.', timerMinutes: 10 },
+            { text: 'Rebus mie ramen dalam air mendidih terpisah hingga tingkat kematangan al dente, lalu tiriskan airnya hingga tuntas.', timerMinutes: 3 },
+            { text: 'Tuang kuah shoyu panas ke dalam mangkuk saji, masukkan mie ramen, lalu tata irisan chashu, telur belah dua, nori, dan daun bawang.' }
+        ]
+    },
+    {
+        id: 'spaghetti-alla-carbonara',
+        title: 'Spaghetti Alla Carbonara',
+        country: 'Italia',
+        flag: '🇮🇹',
+        region: 'Eropa',
+        time: '25 Menit',
+        difficulty: 'Menengah',
+        svgKey: 'carbonara',
+        basePortions: 2,
+        description: 'Pasta klasik Roma tanpa krim sama sekali—kelembutan sausnya tercipta dari emulsi kuning telur, keju Pecorino Romano parut, lada hitam sangrai, dan daging asap renyah.',
+        ingredients: [
+            { amount: 220, unit: 'gram', name: 'Spaghetti gandum durum berkualitas' },
+            { amount: 3, unit: 'butir', name: 'Kuning telur segar + 1 butir telur utuh' },
+            { amount: 60, unit: 'gram', name: 'Keju Pecorino Romano atau Parmesan parut halus' },
+            { amount: 100, unit: 'gram', name: 'Daging sapi asap / smoked beef potong korek api' },
+            { amount: 1, unit: 'sdt', name: 'Lada hitam tumbuk kasar' },
+            { amount: 1, unit: 'sdm', name: 'Garam untuk air rebusan pasta' }
+        ],
+        steps: [
+            { text: 'Kocok kuning telur, telur utuh, keju parut, dan lada hitam di mangkuk hingga menjadi pasta krim kental.' },
+            { text: 'Tumis potongan daging asap di wajan tanpa minyak dengan api sedang hingga renyah dan lemaknya keluar.', timerMinutes: 6 },
+            { text: 'Rebus spaghetti dalam air mendidih bergaram hingga al dente. Sisihkan 100 ml air rebusan pasta sebelum ditiriskan.', timerMinutes: 9 },
+            { text: 'Matikan api wajan daging, masukkan spaghetti panas dan sedikit air pasta, lalu tuang campuran telur sambil diaduk cepat hingga saus creamy menyelimuti pasta.' }
+        ]
+    },
+    {
+        id: 'tacos-al-pastor',
+        title: 'Tacos Al Pastor',
+        country: 'Meksiko',
+        flag: '🇲🇽',
+        region: 'Amerika',
+        time: '40 Menit',
+        difficulty: 'Mudah',
+        svgKey: 'tacos',
+        basePortions: 2,
+        description: 'Taco jalanan legendaris Mexico City dengan daging marinasi cabai guajillo & jeruk manis yang dipanggang karamel bersama potongan nanas segar di atas tortilla hangat.',
+        ingredients: [
+            { amount: 6, unit: 'lembar', name: 'Tortilla jagung ukuran kecil' },
+            { amount: 300, unit: 'gram', name: 'Daging sapi atau ayam iris tipis' },
+            { amount: 80, unit: 'gram', name: 'Nanas madu segar, potong dadu kecil' },
+            { amount: 2, unit: 'sdm', name: 'Pasta cabai merah lembut & 1 sdt jintan bubuk' },
+            { amount: 50, unit: 'ml', name: 'Perasan air jeruk manis & 1 sdm cuka apel' },
+            { amount: 30, unit: 'gram', name: 'Bawang bombay merah cincang & daun ketumbar' },
+            { amount: 1, unit: 'buah', name: 'Jeruk nipis potong wedges untuk sajian' }
+        ],
+        steps: [
+            { text: 'Campur daging iris dengan pasta cabai, jintan, bawang putih halus, air jeruk manis, dan garam. Diamkan agar bumbu meresap.', timerMinutes: 15 },
+            { text: 'Panggang daging marinasi dan potongan nanas di atas wajan datar panas hingga kecokelatan dan sedikit karamel.', timerMinutes: 8 },
+            { text: 'Hangatkan lembaran tortilla jagung di atas teflon kering selama 30 detik per sisi hingga lentur.', timerMinutes: 2 },
+            { text: 'Susun daging dan nanas panggang di atas tortilla, taburi bawang bombay merah, daun ketumbar segar, dan perasan jeruk nipis.' }
+        ]
+    },
+    {
+        id: 'chicken-shawarma-garlic',
+        title: 'Chicken Shawarma & Saus Garlic',
+        country: 'Lebanon',
+        flag: '🇱🇧',
+        region: 'Timur Tengah',
+        time: '50 Menit',
+        difficulty: 'Mudah',
+        svgKey: 'shawarma',
+        basePortions: 2,
+        description: 'Irisan ayam panggang berempah khas Levant yang dibalut roti pita lembut bersama acar timun, tomat segar, dan saus bawang putih Lebanon (Toum) yang lembut.',
+        ingredients: [
+            { amount: 350, unit: 'gram', name: 'Paha ayam fillet tanpa kulit' },
+            { amount: 2, unit: 'lembar', name: 'Roti pita / tortilla Lebanon besar' },
+            { amount: 3, unit: 'sdm', name: 'Yogurt plain kental & 2 sdm minyak zaitun' },
+            { amount: 1, unit: 'sdt', name: 'Bubuk jintan, ketumbar, paprika, dan kayu manis' },
+            { amount: 4, unit: 'sdm', name: 'Mayones / saus toum bawang putih lembut' },
+            { amount: 60, unit: 'gram', name: 'Irisan tomat, selada, dan acar timun' }
+        ],
+        steps: [
+            { text: 'Lumuri paha ayam dengan yogurt, minyak zaitun, jintan, ketumbar, paprika, bawang putih halus, dan garam. Diamkan meresap.', timerMinutes: 20 },
+            { text: 'Panggang ayam di wajan grill panas hingga matang keemasan dengan jejak panggangan harum, lalu iris tipis memanjang.', timerMinutes: 12 },
+            { text: 'Oleskan saus garlic toum di atas roti pita hangat, tata irisan ayam shawarma, tomat, selada, dan acar timun.' },
+            { text: 'Gulung padat roti pita dan panggang sebentar di teflon hingga bagian luarnya renyah kecokelatan.', timerMinutes: 3 }
+        ]
+    },
+    {
+        id: 'pad-thai-udang',
+        title: 'Pad Thai Udang',
+        country: 'Thailand',
+        flag: '🇹🇭',
+        region: 'Asia Tenggara',
+        time: '30 Menit',
+        difficulty: 'Menengah',
+        svgKey: 'padthai',
+        basePortions: 2,
+        description: 'Mie beras tumis ikonik Bangkok dengan perpaduan rasa asam jawa, manis gula aren, gurih kecap ikan, udang segar, tahu kuning, tauge renyah, dan taburan kacang sangrai.',
+        ingredients: [
+            { amount: 180, unit: 'gram', name: 'Mie kwetiau beras kering (rendam air hangat)' },
+            { amount: 160, unit: 'gram', name: 'Udang kupas segar ukuran sedang' },
+            { amount: 2, unit: 'butir', name: 'Telur ayam kocok lepas' },
+            { amount: 60, unit: 'gram', name: 'Tahu kuning potong dadu kecil & 50 gram tauge' },
+            { amount: 3, unit: 'sdm', name: 'Air asam jawa pekat & 2 sdm gula aren cair' },
+            { amount: 2, unit: 'sdm', name: 'Kecap ikan Thailand' },
+            { amount: 30, unit: 'gram', name: 'Kacang tanah sangrai cincang & kucai potong' }
+        ],
+        steps: [
+            { text: 'Rendam mie beras dalam air hangat hingga lentur namun masih kenyal, lalu tiriskan.', timerMinutes: 10 },
+            { text: 'Campur air asam jawa, gula aren, dan kecap ikan dalam mangkuk kecil menjadi saus Pad Thai.' },
+            { text: 'Tumis udang dan tahu di wajan panas hingga udang berubah warna kemerahan, geser ke tepi wajan lalu buat telur orak-arik.', timerMinutes: 4 },
+            { text: 'Masukkan mie beras dan saus Pad Thai, aduk cepat dengan api besar hingga saus terserap. Tambahkan tauge dan kucai, sajikan dengan kacang sangrai.', timerMinutes: 3 }
+        ]
+    },
+    {
+        id: 'bibimbap-dolsot',
+        title: 'Bibimbap Dolsot',
+        country: 'Korea Selatan',
+        flag: '🇰🇷',
+        region: 'Asia Timur',
+        time: '40 Menit',
+        difficulty: 'Menengah',
+        svgKey: 'bibimbap',
+        basePortions: 2,
+        description: 'Nasi campur hangat khas Korea dalam mangkuk batu panas (Dolsot) dengan aneka tumisan sayur warna-warni (namul), daging sapi bulgogi, telur mata sapi, dan saus gochujang.',
+        ingredients: [
+            { amount: 300, unit: 'gram', name: 'Nasi putih pulen hangat' },
+            { amount: 150, unit: 'gram', name: 'Daging sapi iris tipis (marinasi kecap asin & bawang)' },
+            { amount: 100, unit: 'gram', name: 'Bayam hijau & 80 gram tauge kedelai' },
+            { amount: 80, unit: 'gram', name: 'Wortel iris korek api & 60 gram jamur shiitake' },
+            { amount: 2, unit: 'butir', name: 'Telur ayam untuk telur mata sapi' },
+            { amount: 2, unit: 'sdm', name: 'Pasta saus Gochujang Korea & 1 sdm minyak wijen' }
+        ],
+        steps: [
+            { text: 'Blansir bayam dan tauge secara terpisah di air mendidih sebentar, peras airnya, lalu bumbui dengan minyak wijen dan garam.', timerMinutes: 4 },
+            { text: 'Tumis irisan wortel, jamur shiitake, dan daging sapi marinasi secara terpisah hingga matang harum.', timerMinutes: 8 },
+            { text: 'Olesi mangkuk tebal dengan minyak wijen, masukkan nasi hangat, dan panaskan sebentar agar bagian bawah nasi berkerak renyah.', timerMinutes: 4 },
+            { text: 'Tata sayuran dan daging melingkar di atas nasi, letakkan telur mata sapi dan saus gochujang di tengah sebelum diaduk rata.' }
+        ]
+    },
+    {
+        id: 'creme-brulee-klasik',
+        title: 'Crème Brûlée Klasik',
+        country: 'Prancis',
+        flag: '🇫🇷',
+        region: 'Eropa',
+        time: '55 Menit',
+        difficulty: 'Menengah',
+        svgKey: 'cremebrulee',
+        basePortions: 2,
+        description: 'Hidangan penutup klasik Prancis berupa krim custard vanila Madagaskar yang lembut dingin di bagian dalam, berpadu dengan lapisan tipis gula karamel renyah di atasnya.',
+        ingredients: [
+            { amount: 250, unit: 'ml', name: 'Krim kental (heavy whipping cream)' },
+            { amount: 3, unit: 'butir', name: 'Kuning telur ukuran besar' },
+            { amount: 40, unit: 'gram', name: 'Gula kastor halus (untuk adonan custard)' },
+            { amount: 1, unit: 'sdt', name: 'Ekstrak vanila murni / biji polong vanila' },
+            { amount: 2, unit: 'sdm', name: 'Gula pasir untuk lapisan karamel atas' }
+        ],
+        steps: [
+            { text: 'Panaskan krim kental dan ekstrak vanila di panci kecil hingga hampir mendidih (muncul gelembung kecil di tepi), lalu angkat.', timerMinutes: 5 },
+            { text: 'Kocok kuning telur dan gula kastor hingga pucat, lalu tuang krim hangat sedikit demi sedikit sambil terus diaduk perlahan.' },
+            { text: 'Saring adonan ke dalam ramekin keramik, lalu panggang dengan teknik au bain-marie (loyang berisi air panas) pada suhu 150°C hingga set namun bagian tengah sedikit bergetar.', timerMinutes: 35 },
+            { text: 'Dinginkan di kulkas minimal 2 jam. Sesaat sebelum disajikan, taburi gula pasir di permukaan dan bakar dengan torch hingga menjadi karamel keemasan.' }
+        ]
+    }
+];
+
+// --- 4. STATE APLIKASI & PENYIMPANAN LOCALSTORAGE ---
+const STORAGE_KEY_CUSTOM = 'gilang_world_recipes_custom_v1';
+const STORAGE_KEY_FAVS = 'gilang_world_recipes_favs_v1';
+
+let customRecipes = [];
+let favoriteIds = [];
+let allRecipes = [];
+
+let filterState = {
+    search: '',
+    region: 'Semua',
+    onlyFavorites: false
+};
+
+let activeModalRecipe = null;
+let currentPortions = 2;
+
+// State Timer Global
+let activeTimer = {
+    intervalId: null,
+    secondsLeft: 0,
+    label: ''
+};
+
+const REGIONS = ['Semua', 'Asia Tenggara', 'Asia Timur', 'Eropa', 'Timur Tengah', 'Amerika'];
+
+function loadPersistedData() {
+    try {
+        const savedCustom = localStorage.getItem(STORAGE_KEY_CUSTOM);
+        if (savedCustom) customRecipes = JSON.parse(savedCustom);
+    } catch (e) { customRecipes = []; }
+
+    try {
+        const savedFavs = localStorage.getItem(STORAGE_KEY_FAVS);
+        if (savedFavs) favoriteIds = JSON.parse(savedFavs);
+    } catch (e) { favoriteIds = []; }
+
+    allRecipes = [...customRecipes, ...DEFAULT_RECIPES];
+}
+
+function saveCustomRecipes() {
+    try {
+        localStorage.setItem(STORAGE_KEY_CUSTOM, JSON.stringify(customRecipes));
+    } catch (e) {}
+    allRecipes = [...customRecipes, ...DEFAULT_RECIPES];
+}
+
+function saveFavorites() {
+    try {
+        localStorage.setItem(STORAGE_KEY_FAVS, JSON.stringify(favoriteIds));
+    } catch (e) {}
+    updateFavBadge();
+}
+
+function toggleFavorite(recipeId) {
+    const idx = favoriteIds.indexOf(recipeId);
+    if (idx === -1) {
+        favoriteIds.push(recipeId);
+        showToast('Resep ditambahkan ke Favorit Saya');
+    } else {
+        favoriteIds.splice(idx, 1);
+        showToast('Resep dihapus dari Favorit Saya');
+    }
+    saveFavorites();
+    renderRecipesGrid();
+    if (activeModalRecipe && activeModalRecipe.id === recipeId) {
+        updateModalFavoriteBtn();
+    }
+}
+
+function updateFavBadge() {
+    document.getElementById('fav-count-badge').textContent = favoriteIds.length;
+    const btn = document.getElementById('btn-filter-fav');
+    const icon = document.getElementById('header-fav-icon');
+    if (filterState.onlyFavorites) {
+        btn.classList.add('border-[#C2410C]', 'bg-[#C2410C]/10', 'text-[#C2410C]');
+        icon.setAttribute('fill', 'currentColor');
+    } else {
+        btn.classList.remove('border-[#C2410C]', 'bg-[#C2410C]/10', 'text-[#C2410C]');
+        icon.setAttribute('fill', 'none');
+    }
+}
+
+// --- 5. RENDER FILTER KAWASAN & GRID KATALOG ---
+function renderRegionFilters() {
+    const container = document.getElementById('region-filters');
+    container.innerHTML = '';
+
+    REGIONS.forEach(reg => {
+        const isActive = filterState.region === reg;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = reg;
+        btn.className = isActive
+            ? 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-[#1C1917] text-[#FAF7F2] shadow-sm shrink-0 transition-all'
+            : 'px-4 py-2 rounded-full text-xs sm:text-sm font-semibold bg-white text-stone-700 border border-[#E7E5E4] hover:border-[#C2410C] hover:text-[#C2410C] shrink-0 transition-all';
+
+        btn.addEventListener('click', () => {
+            filterState.region = reg;
+            renderRegionFilters();
+            renderRecipesGrid();
+        });
+        container.appendChild(btn);
+    });
+}
+
+function getFilteredRecipes() {
+    const q = filterState.search.trim().toLowerCase();
+    return allRecipes.filter(r => {
+        if (filterState.onlyFavorites && !favoriteIds.includes(r.id)) return false;
+        if (filterState.region !== 'Semua' && r.region !== filterState.region) return false;
+        if (q) {
+            const inTitle = r.title.toLowerCase().includes(q);
+            const inCountry = r.country.toLowerCase().includes(q);
+            const inRegion = r.region.toLowerCase().includes(q);
+            const inIngredients = r.ingredients.some(ing => ing.name.toLowerCase().includes(q));
+            return inTitle || inCountry || inRegion || inIngredients;
+        }
+        return true;
+    });
+}
+
+function renderRecipesGrid() {
+    const grid = document.getElementById('recipes-grid');
+    const emptyState = document.getElementById('empty-state');
+    const heading = document.getElementById('catalog-heading');
+    const subheading = document.getElementById('catalog-subheading');
+
+    const list = getFilteredRecipes();
+
+    if (filterState.onlyFavorites) {
+        heading.textContent = 'Koleksi Favorit Saya';
+    } else if (filterState.region !== 'Semua') {
+        heading.textContent = `Kuliner Kawasan ${filterState.region}`;
+    } else {
+        heading.textContent = 'Semua Koleksi Resep';
+    }
+    subheading.textContent = `Menampilkan ${list.length} hidangan autentik pilihan`;
+
+    grid.innerHTML = '';
+
+    if (list.length === 0) {
+        grid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+    }
+
+    grid.classList.remove('hidden');
+    emptyState.classList.add('hidden');
+
+    list.forEach(recipe => {
+        const isFav = favoriteIds.includes(recipe.id);
+        const card = document.createElement('article');
+        card.className = 'recipe-card bg-white rounded-2xl border border-[#E7E5E4] overflow-hidden flex flex-col cursor-pointer group';
+
+        card.innerHTML = `
+            <div class="relative aspect-[16/11] bg-[#FAF7F2] border-b border-[#E7E5E4] overflow-hidden">
+                ${getDishIllustrationSVG(recipe.svgKey)}
+                <!-- Badge Negara -->
+                <div class="absolute top-3 left-3 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E5E4] text-[11px] font-semibold text-[#1C1917] shadow-xs">
+                    <span>${recipe.flag}</span>
+                    <span>${recipe.country}</span>
+                </div>
+                <!-- Tombol Favorit -->
+                <button type="button" data-fav-id="${recipe.id}" aria-label="Simpan Favorit"
+                    class="fav-toggle-btn absolute top-3 right-3 w-8 h-8 rounded-full bg-white/95 backdrop-blur-sm border border-[#E7E5E4] flex items-center justify-center hover:border-[#C2410C] transition-colors shadow-xs">
+                    <svg class="w-4 h-4 ${isFav ? 'text-[#C2410C] fill-current' : 'text-stone-500'}" fill="${isFav ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between">
+                <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-[#3F6212] mb-1">
+                        ${recipe.region}
+                    </div>
+                    <h3 class="font-editorial text-xl font-bold text-[#1C1917] group-hover:text-[#C2410C] transition-colors leading-snug">
+                        ${recipe.title}
+                    </h3>
+                    <p class="text-xs text-stone-600 mt-2 line-clamp-2 leading-relaxed">
+                        ${recipe.description}
+                    </p>
+                </div>
+
+                <div class="pt-4 mt-4 border-t border-[#E7E5E4] flex items-center justify-between text-xs font-medium text-stone-600">
+                    <span class="inline-flex items-center gap-1">
+                        <span>⏱️</span> ${recipe.time}
+                    </span>
+                    <span class="px-2.5 py-0.5 rounded-full bg-[#FAF7F2] border border-[#E7E5E4] text-[#1C1917] font-semibold text-[11px]">
+                        ${recipe.difficulty}
+                    </span>
+                </div>
+            </div>
+        `;
+
+        // Klik tombol favorit di kartu tanpa membuka modal
+        const favBtn = card.querySelector('.fav-toggle-btn');
+        favBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            toggleFavorite(recipe.id);
+        });
+
+        // Klik kartu membuka modal detail resep
+        card.addEventListener('click', () => {
+            openRecipeDetailModal(recipe);
+        });
+
+        grid.appendChild(card);
+    });
+}
+
+// --- 6. MODAL DETAIL RESEP, SKALA PORSI & TIMER MEMASAK ---
+function formatScaledAmount(amount, ratio) {
+    const val = amount * ratio;
+    if (Number.isInteger(val)) return val.toString();
+    // Bulatkan rapi maksimal 1 desimal (misal 0.5, 1.5, 2.5)
+    const rounded = Math.round(val * 10) / 10;
+    return rounded.toString().replace('.', ',');
+}
+
+function openRecipeDetailModal(recipe) {
+    activeModalRecipe = recipe;
+    currentPortions = recipe.basePortions || 2;
+
+    document.getElementById('modal-flag').textContent = recipe.flag;
+    document.getElementById('modal-country').textContent = recipe.country;
+    document.getElementById('modal-region').textContent = recipe.region;
+    document.getElementById('modal-title').textContent = recipe.title;
+    document.getElementById('modal-desc').textContent = recipe.description;
+    document.getElementById('modal-time').textContent = recipe.time;
+    document.getElementById('modal-difficulty').textContent = recipe.difficulty;
+    document.getElementById('modal-svg-container').innerHTML = getDishIllustrationSVG(recipe.svgKey);
+
+    updateModalFavoriteBtn();
+    updatePortionButtonsUI();
+    renderModalIngredients();
+    renderModalSteps();
+
+    const modal = document.getElementById('recipe-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeRecipeDetailModal() {
+    const modal = document.getElementById('recipe-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+    activeModalRecipe = null;
+}
+
+function updateModalFavoriteBtn() {
+    if (!activeModalRecipe) return;
+    const isFav = favoriteIds.includes(activeModalRecipe.id);
+    document.getElementById('modal-fav-icon').textContent = isFav ? '❤️' : '🤍';
+    document.getElementById('modal-fav-text').textContent = isFav ? 'Tersimpan di Favorit' : 'Simpan Favorit';
+}
+
+function updatePortionButtonsUI() {
+    document.getElementById('portion-label-text').textContent = `${currentPortions} Porsi`;
+    document.querySelectorAll('.portion-btn').forEach(btn => {
+        const p = Number(btn.dataset.portion);
+        if (p === currentPortions) {
+            btn.classList.add('bg-[#C2410C]', 'text-white', 'shadow-xs');
+            btn.classList.remove('text-stone-600', 'hover:text-[#1C1917]');
+        } else {
+            btn.classList.remove('bg-[#C2410C]', 'text-white', 'shadow-xs');
+            btn.classList.add('text-stone-600', 'hover:text-[#1C1917]');
+        }
+    });
+}
+
+function renderModalIngredients() {
+    if (!activeModalRecipe) return;
+    const list = document.getElementById('modal-ingredients-list');
+    list.innerHTML = '';
+
+    const base = activeModalRecipe.basePortions || 2;
+    const ratio = currentPortions / base;
+
+    activeModalRecipe.ingredients.forEach((ing, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex items-start gap-3 p-2.5 rounded-xl hover:bg-[#FAF7F2] transition-colors border border-transparent hover:border-[#E7E5E4]';
+
+        const scaledStr = formatScaledAmount(ing.amount, ratio);
+        const inputId = `ing-chk-${idx}`;
+
+        li.innerHTML = `
+            <input type="checkbox" id="${inputId}" class="mt-1 w-4 h-4 rounded accent-[#3F6212] cursor-pointer shrink-0">
+            <label for="${inputId}" class="text-sm text-[#1C1917] cursor-pointer leading-snug select-none flex-1">
+                <span class="font-bold text-[#C2410C]">${scaledStr} ${ing.unit}</span> ${ing.name}
+            </label>
+        `;
+
+        const chk = li.querySelector('input');
+        const lbl = li.querySelector('label');
+        chk.addEventListener('change', () => {
+            if (chk.checked) {
+                lbl.classList.add('ingredient-checked');
+            } else {
+                lbl.classList.remove('ingredient-checked');
+            }
+        });
+
+        list.appendChild(li);
+    });
+}
+
+function renderModalSteps() {
+    if (!activeModalRecipe) return;
+    const container = document.getElementById('modal-steps-list');
+    container.innerHTML = '';
+
+    activeModalRecipe.steps.forEach((step, idx) => {
+        const li = document.createElement('li');
+        li.className = 'flex gap-4 items-start';
+
+        const timerBtnHtml = step.timerMinutes
+            ? `<div class="mt-2.5">
+                <button type="button" data-minutes="${step.timerMinutes}" data-step-num="${idx + 1}"
+                    class="step-timer-btn inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#3F6212]/10 hover:bg-[#3F6212] text-[#3F6212] hover:text-white border border-[#3F6212]/30 text-xs font-bold transition-all">
+                    <span>⏱️</span>
+                    <span class="timer-btn-text">Mulai Timer ${step.timerMinutes} Menit</span>
+                </button>
+               </div>`
+            : '';
+
+        li.innerHTML = `
+            <div class="w-7 h-7 rounded-full bg-[#C2410C] text-white font-editorial font-bold text-sm flex items-center justify-center shrink-0 mt-0.5">
+                ${idx + 1}
+            </div>
+            <div class="flex-1">
+                <p class="text-sm text-[#1C1917] leading-relaxed">${step.text}</p>
+                ${timerBtnHtml}
+            </div>
+        `;
+
+        const timerBtn = li.querySelector('.step-timer-btn');
+        if (timerBtn) {
+            timerBtn.addEventListener('click', () => {
+                const mins = Number(timerBtn.dataset.minutes);
+                const stepNum = timerBtn.dataset.stepNum;
+                startCookingTimer(mins, `${activeModalRecipe.title} (Langkah ${stepNum})`);
+            });
+        }
+
+        container.appendChild(li);
+    });
+}
+
+// --- 7. KONTROL TIMER HITUNG MUNDUR & BEL WEB AUDIO ---
+function formatClock(totalSeconds) {
+    const m = Math.floor(totalSeconds / 60);
+    const s = totalSeconds % 60;
+    return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+}
+
+function startCookingTimer(minutes, label) {
+    kitchenBell.unlock();
+    stopCookingTimer(false);
+
+    activeTimer.secondsLeft = Math.round(minutes * 60);
+    activeTimer.label = label;
+
+    const bar = document.getElementById('floating-timer-bar');
+    const lblEl = document.getElementById('floating-timer-label');
+    const clkEl = document.getElementById('floating-timer-clock');
+
+    lblEl.textContent = label;
+    clkEl.textContent = formatClock(activeTimer.secondsLeft);
+    bar.classList.remove('hidden');
+
+    showToast(`Timer ${minutes} menit dimulai untuk ${label}`);
+
+    activeTimer.intervalId = setInterval(() => {
+        activeTimer.secondsLeft -= 1;
+        if (activeTimer.secondsLeft <= 0) {
+            clkEl.textContent = '00:00';
+            kitchenBell.ringCompletion();
+            showToast(`🔔 Waktu selesai! ${activeTimer.label}`);
+            stopCookingTimer(false);
+        } else {
+            clkEl.textContent = formatClock(activeTimer.secondsLeft);
+        }
+    }, 1000);
+}
+
+function stopCookingTimer(notify = true) {
+    if (activeTimer.intervalId) {
+        clearInterval(activeTimer.intervalId);
+        activeTimer.intervalId = null;
+    }
+    document.getElementById('floating-timer-bar').classList.add('hidden');
+    if (notify) showToast('Timer memasak dihentikan.');
+}
+
+// --- 8. FORM TAMBAH RESEP BARU MILIK GILANG ---
+function openAddRecipeModal() {
+    const modal = document.getElementById('add-recipe-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeAddRecipeModal() {
+    const modal = document.getElementById('add-recipe-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    document.body.style.overflow = '';
+}
+
+function handleAddRecipeSubmit(e) {
+    e.preventDefault();
+
+    const title = document.getElementById('new-title').value.trim();
+    const country = document.getElementById('new-country').value.trim();
+    const region = document.getElementById('new-region').value;
+    const time = document.getElementById('new-time').value.trim();
+    const difficulty = document.getElementById('new-difficulty').value;
+    const flag = document.getElementById('new-flag').value.trim() || '🍽️';
+    const svgKey = document.getElementById('new-style').value;
+    const description = document.getElementById('new-desc').value.trim();
+
+    const rawIngLines = document.getElementById('new-ingredients').value.split('\n').map(l => l.trim()).filter(Boolean);
+    const ingredients = rawIngLines.map(line => {
+        const parts = line.split('|').map(p => p.trim());
+        if (parts.length >= 3) {
+            const num = parseFloat(parts[0].replace(',', '.'));
+            return {
+                amount: isNaN(num) ? 1 : num,
+                unit: parts[1],
+                name: parts.slice(2).join(' ')
+            };
+        }
+        return { amount: 1, unit: 'porsi', name: line };
+    });
+
+    const rawStepLines = document.getElementById('new-steps').value.split('\n').map(l => l.trim()).filter(Boolean);
+    const steps = rawStepLines.map(line => {
+        const timerMatch = line.match(/\[timer:(\d+)\]/i);
+        if (timerMatch) {
+            return {
+                text: line.replace(/\[timer:\d+\]/i, '').trim(),
+                timerMinutes: parseInt(timerMatch[1], 10)
+            };
+        }
+        return { text: line };
+    });
+
+    const newRecipe = {
+        id: 'custom-' + Date.now(),
+        title,
+        country,
+        flag,
+        region,
+        time,
+        difficulty,
+        svgKey,
+        basePortions: 2,
+        description,
+        ingredients,
+        steps
+    };
+
+    customRecipes.unshift(newRecipe);
+    saveCustomRecipes();
+
+    document.getElementById('add-recipe-form').reset();
+    closeAddRecipeModal();
+
+    filterState.region = 'Semua';
+    filterState.onlyFavorites = false;
+    updateFavBadge();
+    renderRegionFilters();
+    renderRecipesGrid();
+    showToast(`Resep "${title}" berhasil disimpan ke katalog!`);
+}
+
+// --- 9. TOAST NOTIFIKASI & EVENT BINDING ---
+let toastTimeout = null;
+function showToast(message) {
+    const toast = document.getElementById('editorial-toast');
+    const text = document.getElementById('editorial-toast-text');
+    text.textContent = message;
+
+    toast.classList.remove('translate-y-16', 'opacity-0');
+    toast.classList.add('translate-y-0', 'opacity-100');
+
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-16', 'opacity-0');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+    }, 3200);
+}
+
+function bindEvents() {
+    // Pencarian real-time
+    const searchInput = document.getElementById('search-input');
+    const clearBtn = document.getElementById('btn-clear-search');
+
+    searchInput.addEventListener('input', (e) => {
+        filterState.search = e.target.value;
+        if (filterState.search.length > 0) {
+            clearBtn.classList.remove('hidden');
+        } else {
+            clearBtn.classList.add('hidden');
+        }
+        renderRecipesGrid();
+    });
+
+    clearBtn.addEventListener('click', () => {
+        searchInput.value = '';
+        filterState.search = '';
+        clearBtn.classList.add('hidden');
+        renderRecipesGrid();
+    });
+
+    // Filter Favorit Saya
+    document.getElementById('btn-filter-fav').addEventListener('click', () => {
+        filterState.onlyFavorites = !filterState.onlyFavorites;
+        updateFavBadge();
+        renderRecipesGrid();
+    });
+
+    // Reset semua filter dari brand atau empty state
+    const resetAll = (e) => {
+        if (e) e.preventDefault();
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        filterState = { search: '', region: 'Semua', onlyFavorites: false };
+        updateFavBadge();
+        renderRegionFilters();
+        renderRecipesGrid();
+    };
+    document.getElementById('brand-reset').addEventListener('click', resetAll);
+    document.getElementById('btn-reset-filters').addEventListener('click', resetAll);
+
+    // Modal Detail Resep
+    document.getElementById('btn-close-detail').addEventListener('click', closeRecipeDetailModal);
+    document.getElementById('recipe-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'recipe-modal') closeRecipeDetailModal();
+    });
+
+    document.getElementById('modal-fav-btn').addEventListener('click', () => {
+        if (activeModalRecipe) toggleFavorite(activeModalRecipe.id);
+    });
+
+    // Tombol Skala Porsi (1, 2, 4)
+    document.querySelectorAll('.portion-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            currentPortions = Number(btn.dataset.portion);
+            updatePortionButtonsUI();
+            renderModalIngredients();
+        });
+    });
+
+    // Hentikan Timer Global
+    document.getElementById('btn-stop-global-timer').addEventListener('click', () => stopCookingTimer(true));
+
+    // Modal Tambah Resep Baru
+    document.getElementById('btn-open-add').addEventListener('click', openAddRecipeModal);
+    document.getElementById('btn-close-add').addEventListener('click', closeAddRecipeModal);
+    document.getElementById('btn-cancel-add').addEventListener('click', closeAddRecipeModal);
+    document.getElementById('add-recipe-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'add-recipe-modal') closeAddRecipeModal();
+    });
+    document.getElementById('add-recipe-form').addEventListener('submit', handleAddRecipeSubmit);
+
+    // Tutup modal dengan tombol ESC
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeRecipeDetailModal();
+            closeAddRecipeModal();
+        }
+    });
+}
+
+// --- INISIALISASI HALAMAN ---
+document.addEventListener('DOMContentLoaded', () => {
+    loadPersistedData();
+    updateFavBadge();
+    renderRegionFilters();
+    renderRecipesGrid();
+    bindEvents();
+});
+</script>
+</body>
+</html>
